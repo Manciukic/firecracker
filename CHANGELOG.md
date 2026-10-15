@@ -168,6 +168,10 @@ and this project adheres to
   `snapshot-editor edit-vmstate remove-regs` now stay out of later snapshots
   too. See
   [Where can I resume my snapshots?](docs/snapshotting/snapshot-support.md#where-can-i-resume-my-snapshots).
+- [#6289](https://github.com/firecracker-microvm/firecracker/pull/6289): The
+  `Sync` block IO engine now reads and writes with `pread`/`pwrite`. Custom
+  seccomp filters must allow the `pread64` and `pwrite64` syscalls on the VMM
+  and block worker threads.
 
 ### Deprecated
 
