@@ -7,6 +7,8 @@
 # pylint: disable=invalid-name
 
 import os
+import shlex
+import sys
 
 from common import BKPipeline
 
@@ -79,6 +81,11 @@ perf_test = {
         "tests": "integration_tests/performance/test_memory_overhead.py",
         "devtool_opts": "-c 1-10 -m 0",
     },
+    "block-workloads": {
+        "label": "block-workloads",
+        "tests": "integration_tests/performance/test_block_workloads.py -k 'not Async'",
+        "devtool_opts": "-c 1-10 -m 0",
+    },
     "boottime": {
         "label": "boottime",
         "tests": "integration_tests/performance/test_boottime.py::test_boottime",
@@ -129,6 +136,9 @@ assert (REVISION_A and REVISION_B) or (not REVISION_A and not REVISION_B)
 assert (REVISION_A_ARTIFACTS and REVISION_B_ARTIFACTS) or (
     not REVISION_A_ARTIFACTS and not REVISION_B_ARTIFACTS
 )
+
+# Lets a pipeline whose steps call this script without arguments still select tests.
+sys.argv += shlex.split(os.environ.get("PERF_PIPELINE_ARGS", ""))
 
 BKPipeline.parser.add_argument(
     "--test",
