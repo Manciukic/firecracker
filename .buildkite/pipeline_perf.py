@@ -86,6 +86,13 @@ perf_test = {
         "tests": "integration_tests/performance/test_block_workloads.py -k 'not Async'",
         "devtool_opts": "-c 1-10 -m 0",
     },
+    "block-iodepth": {
+        "label": "block-iodepth",
+        "tests": "integration_tests/performance/test_block_iodepth.py -k 'not Async'",
+        "devtool_opts": "-c 1-10 -m 0",
+        # The full matrix takes about 50 minutes per revision.
+        "max_iterations": 2,
+    },
     "boottime": {
         "label": "boottime",
         "tests": "integration_tests/performance/test_boottime.py::test_boottime",
