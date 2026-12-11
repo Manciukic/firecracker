@@ -67,6 +67,7 @@ def run_fio(
     test_output_dir,
     fio_engine: fio.Engine,
     readonly: bool = False,
+    iodepth: int = 32,
 ):
     """Run a fio test in the specified mode with block size bs."""
     warmup_sec = warmup_sec_for(mode)
@@ -80,6 +81,7 @@ def run_fio(
         RUNTIME_SEC,
         warmup_sec,
         readonly=readonly,
+        iodepth=iodepth,
     )
 
     prepare_microvm_for_test(microvm)

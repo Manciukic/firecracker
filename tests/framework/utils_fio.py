@@ -56,6 +56,7 @@ def build_cmd(
     warmup_time: int | None = DEFAULT_WARMUP_SEC,
     write_logs: bool = True,
     readonly: bool = False,
+    iodepth: int = 32,
 ) -> str:
     """Build fio cmd"""
 
@@ -80,7 +81,7 @@ def build_cmd(
         .with_arg("--direct=1")
         .with_arg("--randrepeat=0")
         .with_arg(f"--ioengine={io_engine.value}")
-        .with_arg("--iodepth=32")
+        .with_arg(f"--iodepth={iodepth}")
         .with_arg(f"--numjobs={num_jobs}")
         # Set affinity of the entire fio process to a set of vCPUs equal
         # in size to number of workers
